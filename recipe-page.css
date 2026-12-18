@@ -1,0 +1,89 @@
+:root {
+  --paper: #f3ead8;
+  --ink: #2a1d12;
+  --chilli: #b3341b;
+  --turmeric: #e0a526;
+  --font: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.7;
+  padding: 1.25rem 1rem 0;
+}
+
+header, main, footer { max-width: 760px; margin: 0 auto; }
+
+header { border-top: 6px double var(--ink); padding-top: 1.5rem; }
+
+h1 {
+  font-size: 3.2rem;
+  line-height: 1;
+  font-style: italic;
+  color: var(--chilli);
+}
+
+header > p { margin-top: 0.5rem; font-size: 1.15rem; }
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  list-style: none;
+  margin: 1.25rem 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.95rem;
+}
+
+h2 {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--chilli);
+  margin: 2rem 0 0.75rem;
+}
+
+.panel ul { list-style: none; columns: 1; }
+.panel ul li { padding: 0.35rem 0; border-bottom: 1px dotted #8b7a63; break-inside: avoid; }
+
+.panel ol { list-style: none; counter-reset: step; }
+.panel ol li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.1rem 3.2rem;
+}
+.panel ol li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.35rem;
+  font-size: 2.4rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--turmeric);
+}
+
+.panel:last-of-type p {
+  padding: 0.75rem 1rem;
+  background: #ead9b6;
+  border-left: 4px solid var(--turmeric);
+}
+
+footer {
+  margin-top: 2rem;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 700px) {
+  body { padding-top: 2.5rem; }
+  h1 { font-size: 5rem; }
+  .panel ul { columns: 2; column-gap: 2rem; }
+}
